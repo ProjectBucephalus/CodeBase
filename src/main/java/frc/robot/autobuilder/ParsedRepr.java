@@ -6,10 +6,8 @@ import java.util.Arrays;
 import frc.robot.autobuilder.ParsedRepr.Value.Type;
 
 /** A number of types used for representing the parsed form of the auto string */
-public final class ParsedRepr 
+public abstract class ParsedRepr 
 {
-  private ParsedRepr() {}
-
   /** An exception thrown when an {@link ParsedRepr.Instruction Instruction} has the incorrect number of arguments */
   public static class ArgCountException extends Exception 
   {
@@ -90,7 +88,7 @@ public final class ParsedRepr
           case "off" -> false;
           default -> 
           {
-            AutoBuilder.error("warning: value ", value, " should be `on` or `off` (treated it as false/`off`)");
+            AutoBuilder.warning("value ", value, " should be `on` or `off` (treated it as false/`off`)");
             yield false;
           }
         };

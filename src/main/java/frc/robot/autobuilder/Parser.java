@@ -13,22 +13,23 @@ import frc.robot.autobuilder.ParsedRepr.Value.Type;
  */
 public class Parser 
 {
-  private final Tokeniser tokeniser = new Tokeniser();
+  private Tokeniser tokeniser;
   /** The list that the instructions are placed into as they're parsed */
-  private ArrayList<Instruction> instrs;
+  private ArrayList<Instruction> instrs  = new ArrayList<>();
+
+  public Parser(String source)
+  {
+    tokeniser = new Tokeniser(source);
+  }
 
   /**
-   * Runs the parsing process, iterating through the tokens and grouping them into instructions
-   * @param tokens The tokens for the parser to parse
+   * Runs the parsing process, extracting tokens from the source and grouping them into instructions
+   * @param source The source text to be parsed
    * @return The list of parsed instructions
    */
-  public List<Instruction> parse(String source)
+  public List<Instruction> parse()
   {
-    tokeniser.reset(source);
-    instrs = new ArrayList<>();
-
     while (!nextInstr());
-
     return instrs;
   }
 
@@ -42,7 +43,7 @@ public class Parser
     Token tok = advance();
     if (tok.type() != Token.Type.Text) 
     { 
-      err("expected an instruction but found " + tok);
+      error("expected an instruction but found " + tok);
       return tok.type() == Token.Type.Eof;
     }
     String name = tok.text();
@@ -102,7 +103,7 @@ public class Parser
    * Helper to report an error and skip to the next instruction, ensuring we don't attempt to use an invalid instruction
    * @param message The error message to report
    */
-  private void err(String message)
+  private void error(String message)
   {
     AutoBuilder.error(message);
     skipPast(Token.Type.Comma);

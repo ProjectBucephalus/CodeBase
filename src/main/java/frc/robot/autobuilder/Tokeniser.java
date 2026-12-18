@@ -14,11 +14,10 @@ public class Tokeniser
   private int current;
 
   /**
-   * Resets the tokeniser, storing the new source text and resetting the indices <p>
-   * Must be have been called at least once prior to any {@link Tokeniser#nextToken nextToken()} calls
-   * @param source The source text for the tokeniser to read in future {@link Tokeniser#nextToken nextToken()} calls
+   * Constructs a new tokeniser
+   * @param source The source text for the tokeniser to read
    */
-  public void reset(String source)
+  public Tokeniser(String source)
   {
     this.source = source.toLowerCase();
     start = 0;

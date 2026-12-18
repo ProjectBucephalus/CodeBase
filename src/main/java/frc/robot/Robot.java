@@ -125,8 +125,6 @@ public class Robot extends TimedRobot
   private final InputCurve driverInputCurve = new InputCurve(2);
   private final Deadband driverDeadband = new Deadband();
 
-  private final AutoBuilder autoBuilder = new AutoBuilder(state);
-
   public Robot() 
   {    
     initLogging();
@@ -297,7 +295,7 @@ public class Robot extends TimedRobot
 
   private void compileAuto()
   {
-    autoCommand = Optional.of(autoBuilder.compile(PBDash.AUTO_STRING.get()));
+    autoCommand = Optional.of(AutoBuilder.compile(state, PBDash.AUTO_STRING.get()));
   }
 
   private void checkDevices()
@@ -313,7 +311,7 @@ public class Robot extends TimedRobot
 
     double batteryVoltage = getBattery();
     PBDash.ALERT_BATTERY.set(batteryVoltage < 12.5);
-    if (batteryVoltage < 12.5) 
+    if (PBDash.ALERT_BATTERY.get()) 
       PBDash.ALERT_BATTERY.setText("Battery at " + batteryVoltage + "v");
   }
 
